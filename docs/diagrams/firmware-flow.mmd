@@ -1,0 +1,17 @@
+flowchart TD
+ A([Boot]) --> B[Set relay OFF]
+ B --> C[Read soil and DHT22]
+ C --> D{Sensor values valid?}
+ D -- No --> E[Keep pump OFF / report fault]
+ D -- Yes --> F{Moisture below start threshold?}
+ F -- Yes --> G[Pump ON]
+ F -- No --> H{Above stop threshold?}
+ H -- Yes --> I[Pump OFF]
+ H -- No --> J[Keep current state]
+ G --> K{Maximum run time reached?}
+ J --> K
+ I --> L[Print telemetry]
+ E --> L
+ K -- Yes --> I
+ K -- No --> L
+ L --> C

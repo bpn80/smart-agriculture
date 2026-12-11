@@ -1,0 +1,6 @@
+flowchart TD
+ Sensors --> Sampling[Read and validate]
+ Sampling --> Cal[Calibrate ADC to relative %]
+ Cal --> Decision[Hysteresis + safety timeout]
+ Decision --> Actuator[Relay / pump]
+ Sampling --> Log[Serial or MQTT telemetry]

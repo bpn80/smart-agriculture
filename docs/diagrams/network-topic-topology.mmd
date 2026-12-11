@@ -1,0 +1,4 @@
+flowchart TD
+ ESP[ESP32 device] -->|agri/field1/telemetry| Broker[MQTT broker - optional]
+ UI[Node-RED dashboard] <-->|subscribe / publish| Broker
+ ESP -->|local GPIO control| Pump[Relay and low-voltage pump]

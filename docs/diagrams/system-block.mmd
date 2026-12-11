@@ -1,0 +1,7 @@
+flowchart LR
+ Soil[Capacitive soil probe] --> ESP[ESP32 ADC1]
+ DHT[DHT22] --> ESP
+ ESP --> Rule[Threshold + hysteresis + timeout]
+ Rule --> Relay[Relay module]
+ Relay --> Pump[Low-voltage DC pump]
+ ESP --> Telemetry[Serial / optional MQTT]
